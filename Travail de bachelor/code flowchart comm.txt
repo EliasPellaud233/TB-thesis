@@ -1,0 +1,53 @@
+flowchart TD
+
+    User([Opérateur])
+    HMI[HMI Power Supply]
+    Delta[Delta DPS Studio Sources DC]
+    PC[PC Interface utilisateur]
+    PPA[PPA 3500 Enregistrement données]
+    Speedgoat[Speedgoat Real-Time Target]
+    ACS[REGATRON ACS50 Simulateur réseau]
+    ACDC[ACDC Converter Grid simulator]
+    IO[IO Module]
+    PLC[RGZE1S35M Module relay]
+    Imperix[Imperix B-Box RCP]
+    Router[Switch/Routeur Ethernet]
+
+    K_grid[K_grid-LC1DT32BD]
+    K_neighbour[K_neighbour-LC1DT32BD]
+    K_load[K_load-LC1DT32BD]
+    K_battery[K_battery-LEV200]
+
+    %% Start
+    User -->|Lance test| PC
+
+    %% PC vers Switch/Routeur
+    PC <-->|Wi-Fi / Ethernet| Router
+
+    %% Switch vers équipements
+    Router <-->|Ethernet TCP/IP| PPA
+    Router <-->|Ethernet TCP/IP| Speedgoat
+    Router <-->|Ethernet TCP/IP| Imperix
+    Router <-->|Ethernet TCP/IP| ACS
+
+    %% DC sources config
+    HMI -->|Configuration manuelle| Delta
+
+    %% Real-time control
+    Imperix -->|PWM| ACDC
+    Speedgoat -->|Digital outputs| IO
+    IO -->|Signal| PLC
+
+    PLC -->|24V| K_grid
+    PLC -->|24V| K_neighbour
+    PLC -->|24V| K_load
+    PLC -->|24V| K_battery
+
+    %% Styling
+    style User fill:#FFE4B5
+    style PC fill:#FFFFCC
+    style Router fill:#C8E6C9
+    style Imperix fill:#E6E6FA
+    style ACS fill:#E6E6FA
+    style Speedgoat fill:#E6E6FA
+    style PPA fill:#E6E6FA

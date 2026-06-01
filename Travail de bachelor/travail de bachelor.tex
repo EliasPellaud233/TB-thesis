@@ -1,0 +1,104 @@
+\documentclass[12pt]{report}
+
+% Encoding
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Language
+\usepackage[english]{babel}
+
+% Mathematics
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% Graphics and colors
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+% Page layout
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+% Hyperlinks
+\usepackage{hyperref}
+
+% Document information
+\title{Bachelor Thesis}
+\author{Elias Pellaud}
+\date{\today}
+
+\begin{document}
+\maketitle
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+
+
+
+\chapter{Introduction}
+
+Energy storage systems are becoming more and more important in modern electrical grids, especially with the increasing use of renewable energy sources. In residential applications, Battery Energy Storage Systems (BESS) are widely used to improve energy efficiency, increase self-consumption of local production, and support the electrical grid.
+
+Modern BESS are no longer only used for storing energy. They are now expected to provide additional grid support functions such as Frequency Containment Reserve (FCR), voltage support, and grid-forming capability. These functions are important to maintain the stability of future decentralized power systems.
+
+In this context, this project focuses on the development of an indoor test bench to evaluate residential BESS under realistic operating conditions. The test bench allows testing of system performance, efficiency, and compliance with grid requirements.
+
+This work is part of the project "Real Estate Battery 2030" at the University of Applied Sciences of Turku. The project aims to demonstrate and compare several BESS installations, both indoor and outdoor, in order to evaluate their overall efficiency, safety, and behavior under different operating conditions.
+
+The indoor system will be integrated into a laboratory test bench including an artificial grid, a PV emulator, and advanced power measurement equipment. Different operating scenarios, including normal and fault conditions, will be tested using Hardware-in-the-Loop (HIL) simulations.
+
+A special focus will be placed on accurate efficiency measurements and safety requirements. Critical cases such as fault ride-through and islanded operation will also be studied.
+
+
+\section{Objectives}
+
+The main objectives of this project are:
+\begin{itemize}
+    \item Design and build an indoor test bench for residential Battery Energy Storage Systems (BESS)
+    \item Integrate an artificial grid, a PV emulator, and power measurement devices into the test setup
+    \item Enable Hardware-in-the-Loop (HIL) simulation for different operating scenarios
+    \item Test and evaluate BESS performance under normal and fault conditions
+    \item Measure energy efficiency with high accuracy, especially cycle efficiency
+    \item Verify grid-support functions such as fault ride-through and islanded operation
+    \item Ensure that all tests respect safety requirements and laboratory constraints
+\end{itemize}
+
+\section{Scope and Limitations}
+
+\label{sec:scope_limitations}
+
+\subsubsection{Scope of the Project}
+The project includes:
+\begin{itemize}
+    \item Design and implementation of a test bench for residential Battery Energy Storage Systems (BESS).
+    \item Testing of basic grid-support functions (voltage control, frequency response, efficiency).
+    \item Ensuring the test bench can accommodate different types of inverters (monophasic, triphasic, grid-forming).
+    \item Use of real hardware (Speedgoat real-time simulator, DELTA power supplies) for accurate testing.
+\end{itemize}
+
+\subsubsection{Limitations}
+The project does not cover:
+\begin{itemize}
+    \item \textbf{Current DuT limitations}: The PSW-H-5kW-230/48V inverter cannot test grid-forming functions (black start, islanded operation) or high-power dynamic responses.
+    \item \textbf{Hardware constraints}: The maximum power is limited to 15 kW (current DuT: 5 kW). 
+    \item \textbf{Software constraints}: Only basic grid-support functions (Q(U), P(f)) are implemented. Advanced control strategies (droop control, virtual synchronous machine) are not tested.
+    \item \textbf{Environmental constraints}: Tests are performed indoors only. Outdoor testing and extreme weather conditions are excluded.
+   % \item \textbf{Future requirements}: Higher-power grid emulators and advanced control algorithms are needed to test grid-forming functions.
+\end{itemize}
+
+
+\chapter{Theoretical Background and Grid Codes}
+
+\chapter{Requirements Specification}
+
+\chapter{Test Bench Design}
+\chapter{Implementation and Integration}
+\chapter{Test and Procedures}
+\chapter{Results and Analyses}
+\chapter{Conclusion and Future Work}
+\end{document}
